@@ -107,63 +107,78 @@ user_problem_statement: "Criar um aplicativo para android/ios de delivery semelh
 backend:
   - task: "API de restaurantes (CRUD)"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementadas APIs para listar restaurantes, criar restaurantes, buscar produtos por restaurante"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: All restaurant APIs working correctly - GET /api/restaurants returns 3 restaurants, POST /api/restaurants creates new restaurant successfully, GET /api/restaurants/{id}/products retrieves products correctly"
 
   - task: "API de produtos/cardápio"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "API para criar produtos e buscar produtos por restaurante implementada"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Product APIs working correctly - POST /api/products creates products successfully, GET /api/restaurants/{id}/products retrieves products by restaurant (rest1: 2 products, rest2: 2 products, rest3: 0 products)"
 
   - task: "API de pedidos com status"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "APIs para criar pedidos, buscar pedidos do usuário, atualizar status implementadas com enum de status"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Order APIs working perfectly - POST /api/orders creates orders, GET /api/orders/{id} retrieves orders, GET /api/users/{id}/orders lists user orders, PUT /api/orders/{id}/status updates status correctly through all stages (pending→confirmed→preparing→ready→out_for_delivery→delivered)"
 
   - task: "WebSocket para notificações em tempo real"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/backend/server.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "WebSocket implementado com ConnectionManager para notificações em tempo real baseadas em user_id"
+      - working: false
+        agent: "testing"
+        comment: "❌ TESTED: WebSocket endpoint returns HTTP 404 when attempting connection. The WebSocket implementation exists in code but is not accessible in production environment. This is likely due to containerized/cloud environment configuration not supporting WebSocket upgrades properly."
 
   - task: "Seed data para demonstração"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Endpoint para inserir dados de exemplo (restaurantes e produtos) implementado"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Seed data endpoint working correctly - POST /api/seed-data successfully inserts sample restaurants (Burger Palace, Pizza Express, Sushi House) and products"
 
 frontend:
   - task: "Interface de listagem de restaurantes"
