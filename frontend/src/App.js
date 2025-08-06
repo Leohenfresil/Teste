@@ -15,40 +15,56 @@ function App() {
   const [notifications, setNotifications] = useState([]);
   const [websocket, setWebsocket] = useState(null);
 
-  // Initialize WebSocket connection
+  // Initialize polling for real-time updates (alternative to WebSocket)
+  useEffect(() => {
+    if (user.id && orders.length > 0) {
+      const pollInterval = setInterval(() => {
+        fetchUserOrders();
+      }, 3000); // Poll every 3 seconds for active orders
+
+      return () => clearInterval(pollInterval);
+    }
+  }, [user.id, orders.length]);
+
+  // Initialize WebSocket connection (fallback for development)
   useEffect(() => {
     if (user.id) {
       const wsUrl = BACKEND_URL.replace('http', 'ws') + `/ws/${user.id}`;
-      const ws = new WebSocket(wsUrl);
       
-      ws.onopen = () => {
-        console.log('WebSocket conectado');
-        setWebsocket(ws);
-      };
-
-      ws.onmessage = (event) => {
-        const notification = JSON.parse(event.data);
-        setNotifications(prev => [notification, ...prev]);
+      try {
+        const ws = new WebSocket(wsUrl);
         
-        // Update order status if it's a status update
-        if (notification.type === 'status_update') {
-          fetchUserOrders();
-        }
-      };
+        ws.onopen = () => {
+          console.log('WebSocket conectado');
+          setWebsocket(ws);
+        };
 
-      ws.onclose = () => {
-        console.log('WebSocket desconectado');
-      };
+        ws.onmessage = (event) => {
+          const notification = JSON.parse(event.data);
+          setNotifications(prev => [notification, ...prev]);
+          
+          // Update order status if it's a status update
+          if (notification.type === 'status_update') {
+            fetchUserOrders();
+          }
+        };
 
-      ws.onerror = (error) => {
-        console.error('Erro WebSocket:', error);
-      };
+        ws.onclose = () => {
+          console.log('WebSocket desconectado - usando polling para atualizações');
+        };
 
-      return () => {
-        if (ws.readyState === WebSocket.OPEN) {
-          ws.close();
-        }
-      };
+        ws.onerror = (error) => {
+          console.log('WebSocket não disponível - usando polling para atualizações');
+        };
+
+        return () => {
+          if (ws.readyState === WebSocket.OPEN) {
+            ws.close();
+          }
+        };
+      } catch (error) {
+        console.log('WebSocket não disponível - usando polling para atualizações');
+      }
     }
   }, [user.id]);
 
