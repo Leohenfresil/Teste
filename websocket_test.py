@@ -70,7 +70,7 @@ async def test_websocket_notifications():
         ws_uri = f"{WS_URL}/{user_id}"
         print(f"🔗 Connecting to WebSocket: {ws_uri}")
         
-        async with websockets.connect(ws_uri, timeout=10) as websocket:
+        async with websockets.connect(ws_uri) as websocket:
             print("✅ WebSocket connected successfully")
             
             # Update order status to trigger notification
