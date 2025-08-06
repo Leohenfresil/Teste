@@ -340,8 +340,8 @@ class DeliveryAppTester:
             
             for status in statuses_to_test:
                 # Update status
-                response = self.session.put(f"{BACKEND_URL}/orders/{self.created_order_id}/status",
-                                          json=status, timeout=10)
+                response = self.session.put(f"{BACKEND_URL}/orders/{self.created_order_id}/status?status={status}",
+                                          timeout=10)
                 
                 if response.status_code == 200:
                     result = response.json()
