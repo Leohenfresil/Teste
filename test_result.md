@@ -249,14 +249,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "API de restaurantes (CRUD)"
-    - "API de produtos/cardápio"
-    - "API de pedidos com status"
     - "WebSocket para notificações em tempo real"
-    - "Seed data para demonstração"
-  stuck_tasks: []
-  test_all: true
-  test_priority: "high_first"
+  stuck_tasks:
+    - "WebSocket para notificações em tempo real"
+  test_all: false
+  test_priority: "stuck_first"
 
 agent_communication:
   - agent: "main"
